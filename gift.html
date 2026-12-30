@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Someone sent you a card</title><meta name="description" content="Tap to open it."><meta property="og:title" content="Someone sent you a card"><meta property="og:description" content="Tap to open it."><meta property="og:type" content="website"><meta property="og:image" content="https://dishalalwani.github.io/tucked-in/s/share.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital@0;1&family=Libre+Caslon+Text&family=Pinyon+Script&display=swap"><link rel="stylesheet" href="base.css">
+<style>
+html{background:var(--c2,#fff)}body{background:linear-gradient(var(--c1,#fff),var(--c2,#fff)) fixed;color:var(--ink);transition:none}
+main{position:relative;z-index:2;min-height:100svh;display:grid}
+.btn{background:var(--b);color:var(--bt)}.btn:hover{background:var(--b);filter:brightness(1.08)}.btn.w,.btn.w:hover{background:#fff;color:var(--p3);box-shadow:none}
+#world{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none}#world span,#world .land,.band{position:absolute}#world svg{overflow:visible}
+.band{left:50%;top:-4px;display:flex;translate:-50% -110%;transition:translate 1.1s cubic-bezier(.3,1.35,.5,1)}.band.on{translate:-50% 0}.band svg{flex:none}
+.hg{top:0;width:var(--w);margin-left:calc(var(--w)/-2);transform:translateY(-120%);transition:transform 1.3s var(--dl) cubic-bezier(.3,1.4,.5,1);transform-origin:50% 0}.hg.on{transform:none}.hg i{display:block;width:1px;height:var(--s);background:currentColor;opacity:.3;margin:auto}.hg svg{width:var(--w);height:var(--h);animation:sw 5s ease-in-out infinite;animation-delay:calc(var(--dl)*-6);transform-origin:50% -40px}@keyframes sw{0%,100%{transform:rotate(-3.500deg)}50%{transform:rotate(3.500deg)}}
+.gr{bottom:1.6svh;translate:-50% 0;transform:translateY(125%) scale(.7);transform-origin:50% 100%;transition:transform 1s var(--dl) cubic-bezier(.3,1.55,.5,1)}.gr.on{transform:none}.gr svg{display:block;width:100%;height:100%;animation:sg 5.5s ease-in-out infinite;animation-delay:calc(var(--dl)*-9);transform-origin:50% 100%}@keyframes sg{0%,100%{transform:rotate(-1.500deg)}50%{transform:rotate(1.500deg)}}
+.land{left:0;bottom:-1px;width:100%;height:5svh;z-index:3}
+.fa{top:-30px;animation:fa var(--t) var(--dl) linear infinite;opacity:.85}.fa svg{width:100%;height:auto}@keyframes fa{to{transform:translate(var(--dx),108svh) rotate(360deg)}}
+.to{left:50%;animation:to 2.2s cubic-bezier(.1,.7,.4,1) forwards}.to svg{width:100%;height:auto}@keyframes to{60%{opacity:1}to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.fk{animation:fk 1.7s ease-in-out infinite;transform-origin:0 0}@keyframes fk{50%{transform:scale(.88,1.1) skewX(3deg)}}.bang{animation:bg 3.200s ease-out infinite;transform-origin:70px 70px}@keyframes bg{0%{transform:scale(.1);opacity:0}30%{opacity:1}70%{transform:scale(1);opacity:1}100%{transform:scale(1.08);opacity:0}}
+.hg:nth-of-type(2n) .bang{animation-delay:-1.4s}.hg:nth-of-type(3n) .bang{animation-delay:-2.300s}
+@media(prefers-reduced-motion:reduce){.fa{display:none!important}}
+
+.s{grid-area:1/1;padding:max(14svh,96px) 22px max(18svh,112px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s,transform .5s,visibility 0s .5s,background .6s,color .6s;gap:20px;min-width:0}
+.s.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s .25s,transform .6s .25s,background .6s,color .6s}
+.kind{font:italic 400 22px/1.2 var(--d);color:var(--dim)}
+h1{font:400 min(clamp(66px,21vw,130px),16svh)/1 var(--s);letter-spacing:0;color:var(--n);overflow-wrap:anywhere;padding:0 .12em}
+h2{font-size:clamp(44px,12vw,80px);color:var(--n);overflow-wrap:anywhere}
+.gift{--pw:min(56vw,27svh,260px);width:var(--pw);--w:var(--pw)}
+#play .scene{--w:min(80vw,38svh,380px)}#play .rows b{color:#28141a}
+#note{min-height:92px;width:min(100%,400px);display:grid;place-items:center}
+#note p{font:italic 400 28px/1.2 var(--d);color:var(--n);overflow-wrap:anywhere;animation:in .6s}@keyframes in{from{transform:translateY(12px);opacity:0}}
+#note .hint{font:400 17px/1.4 var(--t);color:var(--dim)}
+#nx{visibility:hidden}#nx.on{visibility:visible;animation:in .5s}
+.wrap{position:relative;width:min(100%,470px)}.wrap:before{content:"";position:absolute;inset:7px;border:1px solid var(--p2);border-radius:4px;opacity:.55;pointer-events:none;z-index:2}.orn{position:absolute;left:50%;top:-34px;translate:-50% 0;z-index:3;height:62px}.orn svg{height:100%;width:auto}
+.paper{background:#fffdfa;border-radius:8px;box-shadow:0 1px 2px #0002,0 24px 40px -18px #0006;text-align:left;max-height:58svh;overflow:auto;padding:40px 30px 30px;color:#2b1a1f}
+.paper h2,.paper .by{font:400 58px/1.1 var(--s);letter-spacing:0;color:var(--p3)}.paper h2{margin-bottom:18px}.paper p{white-space:pre-wrap;overflow-wrap:anywhere;font:400 25px/1.45 var(--d)}.paper .by{margin-top:24px;font-size:48px}
+.a{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%;padding:20px 0 110px}
+#no{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}#yes{min-width:120px}
+small{font-size:15px;color:var(--dim)}
+main{pointer-events:none}.s.on>*{pointer-events:auto}
+.fl-l{position:fixed;inset:0;overflow:hidden;z-index:1;pointer-events:none}.fl-l button{position:absolute;pointer-events:auto;translate:-50% -50%}.fl-l img{display:block;width:100%;height:auto;-webkit-user-drag:none}
+.fl-s{animation:dr var(--t) var(--dl) ease-in-out infinite,pop .8s cubic-bezier(.3,1.6,.5,1) backwards}@keyframes dr{0%,100%{transform:rotate(var(--a))}33%{transform:translate(var(--dx),-22px) rotate(calc(var(--a)*-.6))}66%{transform:translate(calc(var(--dx)*.5),18px) rotate(calc(var(--a)*1.4))}}@keyframes pop{from{scale:0}}
+#world.busy .fa:nth-of-type(2n){display:none}
+.fl-l .peek{left:auto;right:5%;bottom:3.500svh;translate:0 0;width:min(25vw,15svh);animation:pk 1s .9s cubic-bezier(.3,1.5,.5,1) backwards}.peek img{animation:nod 3.200s ease-in-out infinite;transform-origin:50% 100%}@keyframes pk{from{transform:translateY(130%)}}@keyframes nod{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(4deg)}}.meet .peek,.brd .fl-l{display:none}
+#board h2{font-size:clamp(36px,9.500vw,60px)}#board{gap:14px}
+.bd{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;width:min(100%,var(--bw,420px))}.bd button{width:var(--z,96px);transition:transform .7s cubic-bezier(.3,1.3,.5,1),opacity .5s;animation:pop .7s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:calc(var(--i)*.09s + .3s)}.bd img{display:block;width:100%;height:auto}.bd button:nth-child(2n){rotate:5deg}.bd button:nth-child(3n){rotate:-6deg}.bd button.sel{transform:scale(1.18)}.bd button.off{transform:translate(calc((var(--i) - 3)*60px),-90vh) rotate(500deg);opacity:0}
+#cap{min-height:62px;display:grid;place-items:center;max-width:22em}#cap p{font:italic 400 25px/1.2 var(--d);color:var(--n);animation:in .5s}
+.say{position:relative;background:#fffdfa;color:#2b1a1f;border-radius:22px;padding:13px 20px 10px;font:400 22px/1.25 var(--d);max-width:min(100%,350px);overflow-wrap:anywhere;box-shadow:0 10px 24px -14px #0008}.say:after{content:"";position:absolute;left:50%;bottom:-9px;width:20px;height:20px;background:inherit;rotate:45deg;translate:-50% 0;border-radius:4px}
+.cour{position:relative;width:min(58vw,30svh,270px);aspect-ratio:220/306;display:block}.cour img{position:absolute;-webkit-user-drag:none}.cour .pt{inset:0;width:100%;transform-origin:50% 100%}.cour .ml img{left:0;top:0;width:100%}.cour .ml{position:absolute;aspect-ratio:200/130;width:92%;left:4%;top:57%;transition:transform .8s cubic-bezier(.3,1.2,.4,1),opacity .4s .35s}
+.on .cour{animation:walk 1.9s cubic-bezier(.3,.6,.4,1) backwards}@keyframes walk{from{transform:translateX(-110vw)}}.on .cour .in{position:absolute;inset:0;animation:wad .38s 5 alternate ease-in-out,nod 3s 2s ease-in-out infinite;transform-origin:50% 100%}@keyframes wad{from{transform:rotate(-6deg)}to{transform:rotate(6deg) translateY(-7px)}}
+.cour.given .ml{transform:translateY(-120%) scale(1.7);opacity:0}.cour.given .pt{animation:hop .4s 2 ease-out}@keyframes hop{50%{transform:translateY(-22px)}}
+</style>
+</head>
+<body><main></main>
+<script src="base.js"></script><script src="stickers.js"></script><script src="deco.js"></script>
+<script>
+const HERE=new URLSearchParams(location.search).get('g');let D=unpack(location.hash.slice(1)),sample=!D,ORD=[];
+const demo=k=>{const g=GIFTS[k],l=DEMO[k]||{};return {g:k,to:g.to||'Ira',from:g.from||'Dev',n:g.n,m:g.m,q:g.q||'',d:g.d||'',l:l.l||[],c:l.c||'',y:l.y||''}};
+D||=demo(Object.hasOwn(GIFTS,HERE||'')?HERE:'birthday');
+const cur=()=>$('.s.on')?.dataset.s,go=k=>{if(!ORD.includes(k))k='cover';$$('.s').forEach(s=>{const o=s.dataset.s===k;s.classList.toggle('on',o);s.inert=!o});document.body.classList.toggle('meet',k==='pet');document.body.classList.toggle("brd",k==="board");scrollTo(0,0)},next=()=>ORD[ORD.indexOf(cur())+1];
+const orn=k=>{const h=THEME[k].hang,e=k==='love'||k==='thanks'?[60,60,1,bloom(30,30,1.1,THEME[k].p[0],THEME[k].p[1])]:k==='wedding'?h[1]:k==='newyear'?h[2]:h[0];return `<svg viewBox="0 0 ${e[0]} ${e[1]}">${e[3]}</svg>`};
+const HI={dog:'I only drooled on it a little.',cat:'I read it first. It’s good.',bunny:'I hopped all the way here.',teddy:'It comes with a hug.'};
+function render(p='cover'){dress(D.g);const d=D,g=GIFTS[d.g],ask=!!g.q,wa=t=>`https://wa.me/?text=${encodeURIComponent(t)}`,num=d.d?daysSince(d.d):'';document.title=`${d.to}, this is for you`;
+ const likes=d.l.filter(k=>!ST.NO.includes(k)),pet=likes.find(k=>ST.PETS.includes(k)),pic=pet&&ST.petSrc(pet,d.c,likes),fl=likes.filter(k=>k!==pet),board=d.l.length||d.y;
+ ORD=['cover','play',...(board?['board']:[]),...(pet?['pet']:[]),'letter','end'];floaties(fl,pic);
+ const foot=sample?'<small>A sample with made-up names. <a href="./#make" target="_top">Make your own</a></small>':'',n=d.l.length,after=board?'What I noticed about you':pet?'Next':'Read the letter';
+ const sec=(k,h,x='')=>ORD.includes(k)?`<section class="s" id="${k}" data-s="${k}" ${x}>${h}</section>`:'';
+ $('main').innerHTML=sec('cover',`<div class="gift">${still_(d.g,num)}</div><div><p class="kind">${g.name} for</p><h1>${esc(d.to)}</h1></div><p>From ${esc(d.from)}</p><button class="btn nx">Open it</button>`)
+ +sec('play',`${scene(d.g,num)}<div id="note" aria-live="polite"><p class="hint">${g.do}</p></div><button class="btn nx" id="nx">${after}</button>`)
+ +sec('board',`<h2>This is so you</h2>${d.y?`<p class="say">You always say “${esc(d.y)}”</p>`:''}${n?`<div class="bd" style="--z:${n>12?66:n>9?74:n>6?86:n>3?100:128}px;--bw:${n>9?330:n>4?350:420}px">${d.l.map((k,i)=>`<button type="button" style="--i:${i}" data-k="${k}" aria-label="${ST.LIKE[k][0]}"><img alt="" src="${k===pet?pic:ST.src(k,ST.NO.includes(k)?1:0)}"></button>`).join('')}</div><div id="cap" aria-live="polite"><p>Tap them</p></div>`:''}<button class="btn nx">${pet?'Someone’s here for you':'Read the letter'}</button>`)
+ +sec('pet',`<p class="say">Letter for ${esc(d.to)}! ${HI[pet]||''}</p><button type="button" class="cour" aria-label="Take the letter"><span class="in"><img class="pt" alt="" src="${pic}">${pet?`<span class="ml"><img alt="" src="${ST.mailSrc(d.g)}"><img alt="" src="${ST.pawSrc(pet,d.c)}"></span>`:''}</span></button><button class="btn take">Take the letter</button>`)
+ +sec('letter',`<div class="wrap"><span class="orn" aria-hidden="true">${orn(d.g)}</span><div class="paper" tabindex="0"><h2>${esc(d.to)},</h2><p>${esc(d.m)}</p><p class="by">${esc(d.from)}</p></div></div><button class="btn nx">${ask?'One more thing':'Continue'}</button>`)
+ +sec('end',(ask?`<h2>${esc(d.q)}</h2><div class="a"><button class="btn" id="yes">Yes</button><button class="btn w" id="no">No</button></div>`:`<div style="width:74px">${lil}</div><h2>${d.g==='wedding'?'Will we see you there?':'With love,<br>'+esc(d.from)}</h2><a class="btn" target="_blank" rel="noopener" href="${wa(g.re||'I opened it. Come here.')}">${g.btn||'Send a hug back'}</a><button id="again" style="text-decoration:underline;text-underline-offset:4px;min-height:44px">Open it again</button>`)+foot);
+ let c3=0;$$('#play .t').forEach((b,i)=>b.onclick=()=>{b.disabled=true;c3++;$('#note').innerHTML=`<p>${esc(d.n[i])}</p>`;grow(2+c3);toss(9,84);if(c3===3)$('#nx').classList.add('on')});
+ const move=k=>{go(k);grow(k==='play'?2:5);if(k!=='letter')toss(k==='play'?22:14,55)};
+ $$('.nx').forEach(b=>b.onclick=()=>move(next()));if($('#again'))$('#again').onclick=()=>render();
+ $$('.bd button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;$$('.bd .sel').forEach(x=>x.classList.remove('sel'));$('#cap').innerHTML=`<p>${ST.LIKE[k][1]}</p>`;if(ST.NO.includes(k)){b.classList.add('off');b.disabled=true}else b.classList.add('sel')});
+ if(pet){let took=false;const take=()=>{if(took)return;took=true;$('.cour').classList.add('given');toss(16,55);setTimeout(()=>{if(cur()==='pet')move('letter')},still?0:900)};$('.cour').onclick=take;$('.take').onclick=take}
+ if(ask){let c=0;const no=$('#no'),run=()=>{c++;if(c>4){no.textContent='Fine, yes';no.style.transform='none';return}no.style.transform=`translate(${[60,-120,40,-60][c-1]}px,${[66,84,-64,76][c-1]}px) rotate(${[8,-10,12,-6][c-1]}deg)`},yes=()=>{toss(34,60);setTimeout(()=>toss(26,80),450);$('#end').innerHTML=`${pic?`<img alt="" style="width:150px" src="${pic}">`:''}<h2>Knew it.</h2><a class="btn w" target="_blank" rel="noopener" href="${wa('Yes. Obviously yes.')}">Tell ${esc(d.from)}</a>${foot}`};
+  no.onpointerenter=e=>{if(e.pointerType==='mouse'&&c<4)run()};no.onclick=()=>c>4?yes():run();$('#yes').onclick=yes}
+ go(p);if(p!=='cover')setTimeout(()=>grow(p==='play'?2:5),60)}
+render();
+addEventListener('hashchange',()=>{const d=unpack(location.hash.slice(1));if(d){D=d;sample=false;render()}});
+if(parent!==self){addEventListener('message',e=>{if(e.origin!==location.origin||!e.data?.gift)return;D=unpack(pack(e.data.gift))||D;sample=false;render(e.data.at||'cover')});parent.postMessage({ready:1},location.origin)}
+</script></body></html>
